@@ -330,8 +330,14 @@ body{background:var(--color-neutral-900);color:var(--color-neutral-100);font-fam
 
   body { background-color: #FFFFFF; background-image: var(--grad-header); background-repeat: no-repeat; background-size: 100% 560px; }
 
+/* Real job photos on service cards (Dec 2026) */
+.svc-card-img{height:170px;background:var(--g-tint-2)}
+.svc-card-img picture,.svc-card-img img{display:block;width:100%;height:100%}
+.svc-card-img img{object-fit:cover}
 @media(max-width:640px){
-  .svc-card-img{display:none}
+  .svc-card{flex-direction:row;align-items:stretch}
+  .svc-card-img{display:block;width:96px;flex:0 0 96px;aspect-ratio:auto;min-height:96px}
+  .svc-card-row{min-width:0}
   .filter-pill{min-height:44px;font-size:var(--text-sm)}
   .svc-search{font-size:16px}
 }
@@ -468,6 +474,7 @@ body{background:var(--color-neutral-900);color:var(--color-neutral-100);font-fam
   <button class="floating-cart-dismiss" id="floating-cart-dismiss" aria-label="Dismiss"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div>
 
+<script src="service-photos.js"></script>
 <script>
 /* ============================================================
    VEHICLE DATA
@@ -1002,37 +1009,23 @@ const svcCountEl  = document.getElementById('svc-count');
 const searchInput = document.getElementById('svc-search');
 
 
-const CAT_IMAGES = {
-  'Packages':              'https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=600&h=300&q=80',
-  'Popular':               'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&h=300&q=80',
-  'Scheduled Maintenance': 'https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=600&h=300&q=80',
-  'Diagnosis & Testing':   'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&h=300&q=80',
-  'Brakes':                'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&h=300&q=80',
-  'Electrical & Lights':   'https://images.unsplash.com/photo-1617886322168-72b886573c35?auto=format&fit=crop&w=600&h=300&q=80',
-  'Engine':                'https://images.unsplash.com/photo-1504222490345-c075b7098b47?auto=format&fit=crop&w=600&h=300&q=80',
-  'Performance':           'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=600&h=300&q=80',
-  'Doors':                 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&h=300&q=80',
-  'Car Buying':            'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=600&h=300&q=80',
-};
 
 function renderServices() {
   const q        = searchInput.value.trim().toLowerCase();
   const showPromo = (activeCat === 'All' || activeCat === 'Promo') && !q;
   let html = '';
+  const usedPhotos = [];   // keeps neighbouring cards from repeating a photo
 
   // Package cards (Promo category)
   if (showPromo) {
     PACKAGES.forEach(pkg => {
       const price    = isLarge ? pkg.priceLarge : pkg.priceSmall;
       const inCart   = cart.pkg && cart.pkg.id === pkg.id;
-      const pkgImg = CAT_IMAGES['Packages'] || '';
+      const pkgPh = AVPhotos.forService({name: pkg.tier + ' Package', cat: 'Packages'}, PACKAGES.indexOf(pkg), usedPhotos);
+      usedPhotos.push(pkgPh.key);
       html += `<div class="svc-card promo-card${inCart ? ' in-cart' : ''}" data-pkg-id="${pkg.id}">
         <div class="svc-card-img" aria-hidden="true">
-          ${pkgImg
-            ? `<img src="${pkgImg}" alt="Package" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-               <div class="svc-card-img-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>`
-            : `<div class="svc-card-img-fallback" style="display:flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>`
-          }
+          ${AVPhotos.picture(pkgPh, '(max-width: 640px) 96px, 400px')}
         </div>
         <div class="svc-card-row" style="cursor:pointer">
           <div class="svc-body">
@@ -1066,14 +1059,11 @@ function renderServices() {
       html += filtered.map(s => {
         const inCart = hasSvc(s.id);
         const hasQs  = s.questions && s.questions.filter(q => q.type !== 'comment').length > 0;
-        const img = CAT_IMAGES[s.cat] || '';
+        const ph = AVPhotos.forService(s, SERVICES.filter(x => x.cat === s.cat).indexOf(s), usedPhotos.slice(-3));
+        usedPhotos.push(ph.key);
         return `<div class="svc-card${inCart ? ' in-cart' : ''}" data-id="${s.id}">
           <div class="svc-card-img" aria-hidden="true">
-            ${img
-              ? `<img src="${img}" alt="${s.cat}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                 <div class="svc-card-img-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>`
-              : `<div class="svc-card-img-fallback" style="display:flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>`
-            }
+            ${AVPhotos.picture(ph, '(max-width: 640px) 96px, 400px')}
           </div>
           <div class="svc-card-row">
             <div class="svc-body">
