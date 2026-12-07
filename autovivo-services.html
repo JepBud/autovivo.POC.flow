@@ -379,6 +379,110 @@
     .show-more-btn { width: 100%; }
   }
   .hero-eyebrow, .svc-cat-badge { color: #3F6A0D; }
+
+  /* ============================================================
+     PHOTO-FIRST SERVICE GRID (Dec 2026)
+     Product-style cards: big photo, name, time or price, Book.
+     Category tiles with photos replace the plain text pills.
+  ============================================================ */
+  .filter-bar {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 112px;
+    gap: var(--space-3); overflow-x: auto; scrollbar-width: thin;
+    padding-bottom: var(--space-4); margin-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-neutral-700);
+    scroll-snap-type: x proximity;
+  }
+  .filter-pill.cat-tile {
+    display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2);
+    padding: 6px; min-height: 0; white-space: normal; text-align: center;
+    border-radius: var(--radius-md); border: 1.5px solid var(--color-neutral-600);
+    background: #fff; color: var(--color-neutral-200); scroll-snap-align: start;
+  }
+  .cat-thumb { display: block; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--g-tint-2); }
+  .cat-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cat-label { font-size: var(--text-xs); font-weight: 600; line-height: 1.25; padding: 0 2px 2px; }
+  .filter-pill.cat-tile:hover { border-color: var(--color-brand-primary); background: #fff; color: var(--color-brand-primary); }
+  .filter-pill.cat-tile.active {
+    border-color: var(--color-brand-primary); background: var(--color-brand-primary-bg);
+    color: #2F5209; box-shadow: 0 0 0 2px rgba(74,124,16,.18);
+  }
+  .filter-pill.cat-tile:focus-visible { outline: 3px solid var(--color-brand-primary); outline-offset: 2px; }
+
+  .results-header { align-items: baseline; }
+  .results-note { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--color-neutral-400); }
+  .results-note svg { width: 14px; height: 14px; color: var(--color-brand-primary); }
+
+  .services-grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+  .svc-card {
+    background: #fff; border: 1px solid var(--color-neutral-600);
+    border-radius: var(--radius-md); box-shadow: none;
+  }
+  .svc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--color-neutral-600); }
+  .svc-photo {
+    position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden;
+    background: var(--g-tint-2);
+  }
+  .svc-photo picture, .svc-photo img { display: block; width: 100%; height: 100%; }
+  .svc-photo img { object-fit: cover; transition: transform .5s var(--ease-out); }
+  .svc-card:hover .svc-photo img { transform: scale(1.05); }
+  .svc-photo-badge {
+    position: absolute; left: 8px; top: 8px; max-width: calc(100% - 16px);
+    font-size: 11px; font-weight: 700; letter-spacing: .03em; line-height: 1;
+    color: #fff; background: rgba(29,40,5,.78); backdrop-filter: blur(4px);
+    padding: 5px 8px; border-radius: var(--radius-full);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .svc-card-body { padding: var(--space-4); gap: var(--space-2); }
+  .svc-card .svc-name {
+    font-size: var(--text-base); line-height: 1.3; margin: 0;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 2.6em;
+  }
+  .svc-card .svc-desc {
+    flex: none; font-size: var(--text-sm); line-height: 1.5; margin: 0;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .svc-meta {
+    display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: var(--space-1);
+    font-size: var(--text-sm); color: var(--color-neutral-200); font-weight: 500;
+  }
+  .svc-meta svg { width: 14px; height: 14px; color: var(--color-neutral-400); flex-shrink: 0; }
+  .svc-meta.is-price { font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); color: #2F5209; }
+  .svc-card .svc-book {
+    margin-top: var(--space-2); min-height: 44px;
+    background: var(--color-brand-primary); border-color: var(--color-brand-primary); color: #fff;
+    border-radius: var(--radius-full); text-transform: none; letter-spacing: 0; font-size: var(--text-sm);
+  }
+  .svc-card .svc-book:hover { background: #3B640C; border-color: #3B640C; }
+
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .filter-bar {
+      grid-auto-columns: 92px; gap: var(--space-2);
+      margin-left: calc(-1 * var(--space-5)); margin-right: calc(-1 * var(--space-5));
+      padding: 0 var(--space-5) var(--space-3); margin-bottom: var(--space-5);
+      scrollbar-width: none;
+    }
+    .filter-pill.cat-tile { padding: 4px; }
+    .cat-label { font-size: 12px; }
+    .results-header { margin-bottom: var(--space-4); }
+    .services-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+    .svc-card .svc-card-image { display: none; }
+    .svc-card-body { padding: var(--space-3); gap: 4px; }
+    .svc-card .svc-name { font-size: 15px; }
+    .svc-card .svc-desc { display: none; }
+    .svc-meta { font-size: 13px; }
+    .svc-meta.is-price { font-size: var(--text-base); }
+    .svc-photo-badge { font-size: 10px; left: 6px; top: 6px; padding: 4px 7px; }
+    .svc-card .svc-book { min-height: 40px; padding: var(--space-2) var(--space-3); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-card, .svc-photo img { transition: none; animation: none; }
+    .svc-card:hover { transform: none; }
+    .svc-card:hover .svc-photo img { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -419,12 +523,13 @@
 
   <!-- Filter pills -->
   <div class="filter-bar" id="filter-bar">
-    <button class="filter-pill active" data-cat="All">All</button>
+    
   </div>
 
   <!-- Results header -->
   <div class="results-header">
     <p class="results-count" id="results-count"><strong>0</strong> services</p>
+    <p class="results-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Photos from real AutoVivo jobs</p>
   </div>
 
   <!-- Grid -->
@@ -507,6 +612,7 @@
   </div>
 </footer>
 
+<script src="service-photos.js"></script>
 <script>
 const SERVICES = [
   {id:300,cat:'Packages',name:'Bronze Package',time:'from $119.95',desc:'Oil Change + Vehicle Health Check. Includes a full 10-point inspection. Small vehicle $119.95 — Large vehicle $149.95.'},
@@ -633,14 +739,20 @@ const SERVICES = [
 
 const CATEGORIES = ['All', ...new Set(SERVICES.map(s => s.cat))];
 
-/* Build filter pills */
+/* Build category tiles (photo + label) */
+function esc(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
 const filterBar = document.getElementById('filter-bar');
 CATEGORIES.forEach(cat => {
-  if (cat === 'All') return; // already added in HTML
   const btn = document.createElement('button');
-  btn.className = 'filter-pill';
+  btn.type = 'button';
+  btn.className = 'filter-pill cat-tile' + (cat === 'All' ? ' active' : '');
   btn.dataset.cat = cat;
-  btn.textContent = cat;
+  btn.setAttribute('aria-pressed', cat === 'All' ? 'true' : 'false');
+  const p = AVPhotos.forCategory(cat);
+  btn.innerHTML = `<span class="cat-thumb" aria-hidden="true"><img src="${p.sm}" alt="" width="96" height="72" loading="lazy" decoding="async"></span>
+    <span class="cat-label">${cat === 'All' ? 'All services' : esc(cat)}</span>`;
   filterBar.appendChild(btn);
 });
 
@@ -649,45 +761,7 @@ CATEGORIES.forEach(cat => {
 let activeCat = 'All';
 let searchQuery = '';
 
-function esc(str) {
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
 
-/* Original line-icon illustrations for the Popular service cards.
-   Consistent 48x48 viewBox, stroke-based, matches the site's existing icon style. */
-const ICONS = {
-  oil: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6C24 6 12 22 12 30a12 12 0 0 0 24 0C36 22 24 6 24 6Z"/><path d="M18.5 30a5.5 5.5 0 0 0 5.5 5.5" stroke-width="1.6" opacity="0.55"/></svg>',
-  tires: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6"/><path d="M24 8v4M24 36v4M8 24h4M36 24h4M13.8 13.8l2.8 2.8M31.4 31.4l2.8 2.8M13.8 34.2l2.8-2.8M31.4 16.6l2.8-2.8"/></svg>',
-  brakePad: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="24" r="14"/><circle cx="21" cy="24" r="4"/><path d="M21 12v6M21 30v6M11 22.5l5 1.5-5 1.5M31 22.5l-5 1.5 5 1.5" stroke-width="1.6" opacity="0.55"/><path d="M31 15a11 11 0 0 1 0 18h6.5a1.5 1.5 0 0 0 1.5-1.5v-15a1.5 1.5 0 0 0-1.5-1.5H31Z"/></svg>',
-  battery: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="16" width="30" height="20" rx="3"/><path d="M17 16v-4M31 16v-4"/><path d="M17.5 26h5M20 23.5v5" stroke-width="2.2"/><path d="M28 26h6"/></svg>',
-  tireRotation: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3"/><path d="M24 5a19 19 0 0 1 18 13"/><path d="M42 12l1-6-6 1.5"/><path d="M24 43a19 19 0 0 1-18-13"/><path d="M6 36l-1 6 6-1.5"/></svg>',
-  engineFilter: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="28" rx="3"/><path d="M15 10v28M21.5 10v28M28 10v28M34.5 10v28" stroke-width="1.6" opacity="0.55"/></svg>',
-  cabinFilter: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="21" rx="3"/><path d="M8 14.5h32M8 20.5h32M8 26.5h32" stroke-width="1.6" opacity="0.55"/><path d="M16 38c2.5-3.5 13.5-3.5 16 0"/></svg>',
-  sparkPlug: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6h10v8H19z"/><path d="M20.5 14h7v10h-7z"/><path d="M22 24h4v8a2 2 0 0 1-4 0v-8Z"/><path d="M19 39l3-4.5M29 39l-3-4.5"/></svg>',
-  coolant: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="24" height="26" rx="2"/><path d="M13 10v26M19 10v26M25 10v26" stroke-width="1.6" opacity="0.55"/><path d="M36 23c0 0-5.5 6.3-5.5 10a5.5 5.5 0 0 0 11 0C41.5 29.3 36 23 36 23Z"/></svg>',
-  transmission: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="24" r="9"/><circle cx="21" cy="24" r="3.2"/><path d="M21 9v4M21 35v4M32.7 12.3l-2.8 2.8M11.1 33.9l-2.8 2.8M36 24h-4M6 24h4M32.7 35.7l-2.8-2.8M11.1 14.1l-2.8-2.8"/><path d="M36 30c0 0-4 4.6-4 7.3a4 4 0 0 0 8 0C40 34.6 36 30 36 30Z"/></svg>',
-  brakeFluid: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h12v6l3 3v21a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2V17l3-3V8Z"/><path d="M16 27h16" stroke-width="1.6" opacity="0.55"/><path d="M18 8h12" stroke-width="2.2"/></svg>',
-  belt: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="20" rx="10"/><circle cx="16" cy="24" r="5"/><circle cx="32" cy="24" r="5"/></svg>',
-  powerSteering: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="23" r="12"/><circle cx="19" cy="23" r="3"/><path d="M19 11v9M10.4 30l7-5M27.6 30l-7-5"/><path d="M38 21c0 0-4.5 5.2-4.5 8.3a4.5 4.5 0 0 0 9 0C42.5 26.2 38 21 38 21Z"/></svg>',
-  bulb: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6a12 12 0 0 0-7 21.8c1.4 1 2 2.6 2 4.2v1h10v-1c0-1.6.6-3.2 2-4.2A12 12 0 0 0 24 6Z"/><path d="M20 38h8M21 42h6"/></svg>',
-  wiper: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38a24 24 0 0 1 24-24"/><path d="M40 38a24 24 0 0 0-6.5-16.4" stroke-width="1.6" opacity="0.45"/><path d="M8 38h32"/><circle cx="32" cy="14" r="2.2" fill="currentColor" stroke="none"/></svg>',
-  alternator: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M26 13l-8.5 12.5H23L21 34l9-13h-5.5L26 13Z" stroke-linejoin="round"/></svg>',
-  checkEngine: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 29v-7a4 4 0 0 1 4-4h4v-4h9v4h4a4 4 0 0 1 4 4v2h3v6h-3v1a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4v-2H9Z"/><circle cx="37" cy="12" r="7" fill="#F0A73C" stroke="none"/><path d="M37 8.5v5" stroke="#2D3A06" stroke-width="2.2"/><circle cx="37" cy="16" r="1.1" fill="#2D3A06" stroke="none"/></svg>'
-};
-
-
-const CAT_IMAGES = {
-  'Packages':              'https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=600&h=360&q=80',
-  'Popular':               'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&h=360&q=80',
-  'Scheduled Maintenance': 'https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=600&h=360&q=80',
-  'Diagnosis & Testing':   'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&h=360&q=80',
-  'Brakes':                'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&h=360&q=80',
-  'Electrical & Lights':   'https://images.unsplash.com/photo-1617886322168-72b886573c35?auto=format&fit=crop&w=600&h=360&q=80',
-  'Engine':                'https://images.unsplash.com/photo-1504222490345-c075b7098b47?auto=format&fit=crop&w=600&h=360&q=80',
-  'Performance':           'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=600&h=360&q=80',
-  'Doors':                 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&h=360&q=80',
-  'Car Buying':            'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=600&h=360&q=80',
-};
 
 function render() {
   const grid = document.getElementById('services-grid');
@@ -721,53 +795,36 @@ function render() {
     return;
   }
 
+  // index within the category keeps photos varied inside one category
+  const recent = [];   // last few photos used, so neighbours never repeat
   grid.innerHTML = visible.map((s, i) => {
-    const img = CAT_IMAGES[s.cat] || '';
+    const ph = AVPhotos.forService(s, SERVICES.filter(x => x.cat === s.cat).indexOf(s), recent);
+    recent.push(ph.key); if (recent.length > 4) recent.shift();
+    const isPrice = /\$/.test(s.time || '');
     return `
-    <div class="svc-card" style="animation-delay:${Math.min((i % PAGE_SIZE) * 30, 300)}ms">
-      <div class="svc-card-image" aria-hidden="true">
-        ${img ? `<img
-          src="${img}"
-          alt="${s.cat} service"
-          loading="lazy"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="svc-card-image-fallback">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-          </svg>
-        </div>` : `
-        <div class="svc-card-image-fallback" style="display:flex;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-          </svg>
-        </div>`}
-      </div>
+    <article class="svc-card" style="animation-delay:${Math.min((i % PAGE_SIZE) * 30, 300)}ms">
+      <a class="svc-photo" href="autovivo-vehicle-select.html" tabindex="-1" aria-hidden="true">
+        ${AVPhotos.picture(ph, '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px', i < 4)}
+        <span class="svc-photo-badge">${esc(s.cat)}</span>
+      </a>
       <div class="svc-card-body">
-        <div class="svc-card-top">
-          <span class="svc-cat-badge">${esc(s.cat)}</span>
-          ${s.time ? `<span class="svc-time">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
-            </svg>
-            ${esc(s.time)}
-          </span>` : ''}
-        </div>
         <h3 class="svc-name">${esc(s.name)}</h3>
         <p class="svc-desc">${esc(s.desc)}</p>
-        <a href="autovivo-vehicle-select.html" class="svc-book">
-          Book Now
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
+        ${s.time ? `<p class="svc-meta${isPrice ? ' is-price' : ''}">
+          ${isPrice ? '' : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`}
+          <span>${esc(s.time)}</span>
+        </p>` : ''}
+        <a href="autovivo-vehicle-select.html" class="svc-book" aria-label="Book ${esc(s.name)}">
+          Book
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
-    </div>
-  `;
+    </article>`;
   }).join('');
 }
 
 /* Pagination — keeps the page short on phones (120 services) */
-const PAGE_SIZE = window.matchMedia('(max-width: 640px)').matches ? 8 : 12;
+const PAGE_SIZE = window.matchMedia('(max-width: 640px)').matches ? 10 : 16;
 let shown = PAGE_SIZE;
 document.getElementById('show-more-btn').addEventListener('click', () => {
   const before = shown;
@@ -782,8 +839,9 @@ filterBar.addEventListener('click', e => {
   const btn = e.target.closest('.filter-pill');
   if (!btn) return;
   activeCat = btn.dataset.cat;
-  filterBar.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  filterBar.querySelectorAll('.filter-pill').forEach(p => { p.classList.remove('active'); p.setAttribute('aria-pressed','false'); });
   btn.classList.add('active');
+  btn.setAttribute('aria-pressed','true');
   shown = PAGE_SIZE;
   render();
 });
